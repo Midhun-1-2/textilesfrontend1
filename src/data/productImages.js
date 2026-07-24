@@ -11,10 +11,10 @@ export function pexelsUrl(id, { w = 600, h = 800 } = {}) {
 
 export const productImageIds = {
   p1: 28943579, // cream/gold traditional saree — Cream Banarasi
-  p2: 28316406, // red & black sari — Mahogany Maroon Banarasi
+  p2: 32683757, // maroon saree, high-neck blouse, studio portrait — Mahogany Maroon Banarasi
   p3: 35108804, // rose-pink saree, studio portrait — Magenta Pink Patola
   p4: 19600007, // purple/blue kanjivaram-style studio portrait — Wine Purple Kanjivaram
-  p5: 28943474, // orange/gold traditional attire — Grand Golden Banarasi
+  p5: 37054350, // gold saree, high-neck blouse, studio portrait — Grand Golden Banarasi
   p6: 36041215, // green & gold saree — Emerald Green Kanjivaram
   p7: 34532682, // pink saree outdoors — Peach Blush Organza
   p8: 35568206, // black sequin saree, studio portrait — Midnight Blue Sequin

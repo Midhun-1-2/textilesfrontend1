@@ -6,9 +6,11 @@ import { useCart } from '../../context/useCart';
 import './ProductCard.css';
 
 export default function ProductCard({ product }) {
-  const { addToCart } = useCart();
+  const { items, addToCart, updateQty, removeFromCart } = useCart();
   const [wishlisted, setWishlisted] = useState(false);
   const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
+  const cartItem = items.find((i) => i.id === product.id);
+  const qty = cartItem?.qty || 0;
 
   return (
     <article className="product-card">
@@ -38,9 +40,26 @@ export default function ProductCard({ product }) {
             <span className="product-mrp">MRP ₹ {product.mrp.toLocaleString('en-IN')}</span>
           )}
         </div>
-        <button type="button" className="btn btn-outline btn-block add-to-cart" onClick={() => addToCart(product)}>
-          Add to Cart
-        </button>
+
+        {qty > 0 ? (
+          <div className="cart-qty-stepper">
+            <button
+              type="button"
+              onClick={() => (qty === 1 ? removeFromCart(product.id) : updateQty(product.id, qty - 1))}
+              aria-label="Decrease quantity"
+            >
+              −
+            </button>
+            <span>{qty}</span>
+            <button type="button" onClick={() => updateQty(product.id, qty + 1)} aria-label="Increase quantity">
+              +
+            </button>
+          </div>
+        ) : (
+          <button type="button" className="btn btn-outline btn-block add-to-cart" onClick={() => addToCart(product)}>
+            Add to Cart
+          </button>
+        )}
       </div>
     </article>
   );
