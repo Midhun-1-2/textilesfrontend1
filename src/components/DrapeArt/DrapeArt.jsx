@@ -1,4 +1,5 @@
 import { pexelsUrl } from '../../data/productImages';
+import './DrapeArt.css';
 
 // Large-format photo panel for hero/promo banners — real photography of a
 // model wearing a saree (see src/data/productImages.js for the curated ID).

@@ -4,6 +4,8 @@
 
 .category-scroller-track {
   display: flex;
+  justify-content: center;
+  justify-content: safe center;
   gap: 22px;
   overflow-x: auto;
   padding: 0 16px 4px;
