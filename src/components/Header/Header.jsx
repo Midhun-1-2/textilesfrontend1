@@ -52,8 +52,8 @@ export default function Header({ onMenuClick }) {
           </div>
 
           <Link to="/" className="brand">
-            <span className="brand-mark">Vastraa</span>
-            <span className="brand-sub">by Handloom Co.</span>
+            <span className="brand-mark">Niya</span>
+            <span className="brand-sub">Collections</span>
           </Link>
 
           <div className="header-side header-right">

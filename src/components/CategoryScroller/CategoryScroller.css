@@ -45,7 +45,7 @@
   box-shadow: var(--shadow);
 }
 
-.category-pill:hover .category-avatar svg {
+.category-pill:hover .category-avatar img {
   transform: scale(1.08);
 }
 

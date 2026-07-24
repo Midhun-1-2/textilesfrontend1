@@ -40,7 +40,7 @@ export default function ProductDetail() {
 
         <div className="pd-layout">
           <div className="pd-media">
-            <SareeSwatch id={product.id} colors={product.colors} label={product.name} />
+            <SareeSwatch id={product.id} label={product.name} />
             {discount > 0 && <span className="product-badge pd-badge">{discount}% OFF</span>}
           </div>
 

@@ -20,7 +20,7 @@ export default function Sidebar({ open, onClose }) {
       />
       <aside className={`sidebar ${open ? 'open' : ''}`} aria-hidden={!open}>
         <div className="sidebar-head">
-          <span className="brand-mark sidebar-brand">Vastraa</span>
+          <span className="brand-mark sidebar-brand">Niya Collections</span>
           <button className="icon-btn" onClick={onClose} aria-label="Close menu">
             <CloseIcon />
           </button>

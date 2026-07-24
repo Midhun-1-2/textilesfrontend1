@@ -13,7 +13,7 @@ export default function ProductCard({ product }) {
   return (
     <article className="product-card">
       <Link to={`/product/${product.id}`} className="product-media">
-        <SareeSwatch id={product.id} colors={product.colors} label={product.name} className="product-swatch" />
+        <SareeSwatch id={product.id} label={product.name} className="product-swatch" />
         {discount > 0 && <span className="product-badge">{discount}% OFF</span>}
         <button
           type="button"

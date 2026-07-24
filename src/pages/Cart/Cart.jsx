@@ -26,7 +26,7 @@ export default function Cart() {
           {items.map((item) => (
             <li key={item.id} className="cart-item">
               <Link to={`/product/${item.id}`} className="cart-item-media">
-                <SareeSwatch id={item.id} colors={item.colors} label={item.name} />
+                <SareeSwatch id={item.id} label={item.name} />
               </Link>
               <div className="cart-item-info">
                 <Link to={`/product/${item.id}`} className="cart-item-name">

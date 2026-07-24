@@ -1,0 +1,39 @@
+// Curated, verified Pexels photo IDs of women wearing sarees, hand-matched to
+// each product's colourway/style and to each category. Pexels' license is
+// free for commercial use with no attribution required, so these are safe
+// to use as e-commerce product imagery (unlike, say, a named celebrity's
+// editorial photo, which would misrepresent an endorsement).
+export function pexelsUrl(id, { w = 600, h = 800 } = {}) {
+  return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}&h=${h}&fit=crop`;
+}
+
+export const productImageIds = {
+  p1: 28943579, // cream/gold traditional saree — Cream Banarasi
+  p2: 28316406, // red & black sari — Mahogany Maroon Banarasi
+  p3: 26807718, // vibrant pink saree — Magenta Pink Patola
+  p4: 35108820, // elegant dark portrait — Wine Purple Kanjivaram
+  p5: 28943474, // orange/gold traditional attire — Grand Golden Banarasi
+  p6: 36041215, // green & gold saree — Emerald Green Kanjivaram
+  p7: 34532682, // pink saree outdoors — Peach Blush Organza
+  p8: 12567318, // moody black & white portrait — Midnight Blue Sequin
+  p9: 17184874, // simple sari portrait — Ivory Chanderi Cotton
+  p10: 20161456, // red saree, silver border — Rani Pink Kanjivaram
+  p11: 24235344, // green saree — Sea Green Patola
+  p12: 34211602, // red saree outdoors — Coral Red Organza
+  p13: 15384798, // yellow sari, red blouse — Mustard Yellow Cotton
+  p14: 27575104, // traditional saree with jewellery — Royal Purple Banarasi
+};
+
+export const categoryImageIds = {
+  bestsellers: 13192074,
+  'new-arrivals': 34155081,
+  kanjivaram: 28943531,
+  banarasi: 28943617,
+  patola: 9419023,
+  organza: 5704311,
+  'party-wear': 20957555,
+  cotton: 2784078,
+};
+
+export const heroImageId = 28943543;
+export const promoImageId = 36951188;

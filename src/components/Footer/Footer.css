@@ -8,7 +8,8 @@
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1fr 1.3fr;
   gap: 32px;
-  padding: 56px 0 40px;
+  padding-top: 56px;
+  padding-bottom: 40px;
 }
 
 .footer-logo {
@@ -106,7 +107,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 0;
+  padding-top: 18px;
+  padding-bottom: 18px;
   font-size: 12px;
   color: #a5897a;
   gap: 12px;
@@ -125,11 +127,21 @@
 @media (max-width: 560px) {
   .footer-grid {
     grid-template-columns: 1fr;
-    padding: 40px 0 28px;
+    padding-top: 40px;
+    padding-bottom: 28px;
     gap: 28px;
   }
   .footer-bottom-inner {
     flex-direction: column;
+    text-align: center;
+  }
+  .footer-brand {
+    text-align: center;
+  }
+  .footer-social {
+    justify-content: center;
+  }
+  .footer-col:not(.footer-brand) {
     text-align: center;
   }
 }

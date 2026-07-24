@@ -6,6 +6,7 @@ import TrustStrip from '../../components/TrustStrip/TrustStrip';
 import DrapeArt from '../../components/DrapeArt/DrapeArt';
 import Reveal from '../../components/Reveal/Reveal';
 import { getProductsByCategory } from '../../data/products';
+import { heroImageId } from '../../data/productImages';
 import './Home.css';
 
 export default function Home() {
@@ -15,7 +16,7 @@ export default function Home() {
   return (
     <div className="home">
       <section className="hero">
-        <DrapeArt colors={['#4c1420', '#a97e2f']} seed="vastraa-hero" className="hero-photo" />
+        <DrapeArt photoId={heroImageId} className="hero-photo" />
         <div className="hero-inner">
           <span className="eyebrow hero-eyebrow hero-anim" style={{ '--d': '0s' }}>
             Handwoven Since Generations
@@ -76,7 +77,6 @@ export default function Home() {
               subtitle="Rich silk, gleaming zari and hand-finished borders — dressed for the big day."
               cta="Shop Kanjivaram"
               to="/shop/kanjivaram"
-              colors={['#4c1420', '#8a5f22']}
             />
           </Reveal>
         </div>
@@ -100,7 +100,7 @@ export default function Home() {
 
       <Reveal as="section" className="section newsletter-section">
         <div className="container newsletter-inner">
-          <h2>Join the Vastraa Circle</h2>
+          <h2>Join the Niya Circle</h2>
           <p>Festive edits, weaver stories and early access — straight to your inbox.</p>
           <form className="newsletter-form-home" onSubmit={(e) => e.preventDefault()}>
             <input type="email" placeholder="Enter your email" required />

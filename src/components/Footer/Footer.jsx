@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-col footer-brand">
-          <span className="brand-mark footer-logo">Vastraa</span>
+          <span className="brand-mark footer-logo">Niya Collections</span>
           <p className="footer-blurb">
             Handpicked Banarasi, Kanjivaram and Patola weaves, brought to your wardrobe
             straight from the looms of India. Crafted for the woman who wears her heritage
@@ -66,7 +66,7 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
-          <p>&copy; {new Date().getFullYear()} Vastraa. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Niya Collections. All rights reserved.</p>
           <p className="footer-payments">Visa &bull; Mastercard &bull; UPI &bull; Cash on Delivery</p>
         </div>
       </div>

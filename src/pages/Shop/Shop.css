@@ -19,7 +19,8 @@
   display: grid;
   grid-template-columns: 220px 1fr;
   gap: 36px;
-  padding: 40px 0 64px;
+  padding-top: 40px;
+  padding-bottom: 64px;
   align-items: start;
 }
 
@@ -71,7 +72,8 @@
 @media (max-width: 900px) {
   .shop-layout {
     grid-template-columns: 1fr;
-    padding: 24px 0 40px;
+    padding-top: 24px;
+    padding-bottom: 40px;
     gap: 20px;
   }
   .shop-filters {
