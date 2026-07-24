@@ -1,0 +1,87 @@
+.promo-banner {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(120deg, #4c1420, #a97e2f);
+}
+
+.promo-photo {
+  z-index: 0;
+  filter: saturate(1.1) brightness(0.85);
+  transition: transform 0.6s ease;
+}
+
+.promo-banner:hover .promo-photo {
+  transform: scale(1.04);
+}
+
+.promo-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(100deg, rgba(20, 10, 8, 0.65) 0%, rgba(20, 10, 8, 0.25) 55%, transparent 80%);
+}
+
+.promo-banner-inner {
+  position: relative;
+  z-index: 2;
+  padding: 48px 56px;
+  max-width: 480px;
+  color: #fff;
+}
+
+.promo-banner.align-center {
+  justify-content: center;
+  text-align: center;
+}
+
+.promo-banner.align-center::after {
+  background: radial-gradient(circle at center, rgba(20, 10, 8, 0.72) 0%, rgba(20, 10, 8, 0.4) 60%, rgba(20, 10, 8, 0.25) 100%);
+}
+
+.promo-banner.align-center .promo-banner-inner {
+  max-width: 560px;
+}
+
+.promo-eyebrow {
+  color: var(--gold-light);
+}
+
+.promo-title {
+  font-size: 34px;
+  color: #fff;
+  margin: 10px 0 12px;
+  line-height: 1.15;
+}
+
+.promo-subtitle {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 15px;
+  margin-bottom: 22px;
+}
+
+.promo-cta {
+  background: #fff;
+  color: var(--maroon);
+}
+
+.promo-cta:hover {
+  background: var(--gold-light);
+  color: var(--maroon-dark);
+}
+
+@media (max-width: 900px) {
+  .promo-banner {
+    min-height: 240px;
+  }
+  .promo-banner-inner {
+    padding: 32px 26px;
+  }
+  .promo-title {
+    font-size: 24px;
+  }
+}
