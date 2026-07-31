@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { categories } from '../../data/products';
+import Logo from '../Logo/Logo';
 import './Footer.css';
 
 export default function Footer() {
@@ -7,7 +8,10 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-col footer-brand">
-          <span className="brand-mark footer-logo">Niya Collections</span>
+          <div className="footer-brand-row">
+            <Logo className="footer-brand-logo" />
+            <span className="brand-mark footer-logo">Niya Collections</span>
+          </div>
           <p className="footer-blurb">
             Handpicked Banarasi, Kanjivaram and Patola weaves, brought to your wardrobe
             straight from the looms of India. Crafted for the woman who wears her heritage

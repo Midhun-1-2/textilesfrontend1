@@ -37,5 +37,5 @@ export const categoryImageIds = {
   cotton: 2784078,
 };
 
-export const heroImageId = 28943543;
+export const heroImageId = 34060812; // teal saree, maroon/gold border, gold jewellery close-up
 export const promoImageId = 36951188;

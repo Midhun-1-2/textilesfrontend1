@@ -5,7 +5,14 @@
   min-height: 320px;
   display: flex;
   align-items: center;
-  background: linear-gradient(120deg, #4c1420, #a97e2f);
+  background: linear-gradient(120deg, var(--maroon-dark), var(--gold));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.3s ease;
+}
+
+.promo-banner:hover {
+  box-shadow: var(--shadow-gold);
 }
 
 .promo-photo {
@@ -65,13 +72,37 @@
 }
 
 .promo-cta {
-  background: #fff;
+  background: var(--cream);
   color: var(--maroon);
 }
 
 .promo-cta:hover {
   background: var(--gold-light);
   color: var(--maroon-dark);
+}
+
+.promo-admin-actions {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 3;
+}
+
+.promo-admin-btn {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--maroon);
+  background: rgba(255, 248, 241, 0.9);
+  border: 1.5px solid var(--maroon);
+  border-radius: 999px;
+  padding: 7px 16px;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.promo-admin-btn:hover {
+  background: var(--maroon);
+  color: #fff;
 }
 
 @media (max-width: 900px) {
@@ -83,5 +114,13 @@
   }
   .promo-title {
     font-size: 24px;
+  }
+  .promo-admin-actions {
+    top: 10px;
+    right: 12px;
+  }
+  .promo-admin-btn {
+    font-size: 10.5px;
+    padding: 6px 12px;
   }
 }

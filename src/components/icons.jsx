@@ -72,13 +72,30 @@ export function ChevronDown(props) {
   );
 }
 
-export function WhatsappIcon(props) {
+export function ArrowRightIcon(props) {
   return (
-    <svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor" {...props}>
-      <path d="M16.02 3C9.4 3 4 8.37 4 15c0 2.28.63 4.4 1.72 6.23L4 29l7.98-1.65A11.9 11.9 0 0 0 16.02 27C22.64 27 28 21.63 28 15S22.64 3 16.02 3Zm0 2.2c5.43 0 9.83 4.39 9.83 9.8s-4.4 9.8-9.83 9.8a9.7 9.7 0 0 1-4.94-1.35l-.35-.2-3.9.8.83-3.78-.23-.38A9.68 9.68 0 0 1 6.19 15c0-5.41 4.4-9.8 9.83-9.8Zm-4.7 5.2c-.2 0-.53.07-.8.37-.28.3-1.06 1.03-1.06 2.5 0 1.48 1.08 2.9 1.23 3.1.15.2 2.1 3.34 5.2 4.55 2.58 1.01 3.1.81 3.66.76.56-.05 1.8-.73 2.05-1.44.25-.7.25-1.31.18-1.44-.08-.13-.28-.2-.58-.35-.3-.15-1.8-.89-2.08-.99-.28-.1-.48-.15-.68.15-.2.3-.78.99-.96 1.19-.18.2-.35.23-.65.08-.3-.15-1.28-.47-2.44-1.5-.9-.8-1.51-1.79-1.69-2.09-.18-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.68-.95-2.3-.24-.58-.49-.5-.68-.51h-.58Z" />
+    <svg viewBox="0 0 24 24" width="15" height="15" {...base} {...props}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   );
 }
+
+export function ChevronLeft(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" {...base} {...props}>
+      <path d="M15 6l-6 6 6 6" />
+    </svg>
+  );
+}
+
+export function ChevronRight(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" {...base} {...props}>
+      <path d="M9 6l6 6-6 6" />
+    </svg>
+  );
+}
+
 
 export function TrashIcon(props) {
   return (
@@ -121,6 +138,105 @@ export function ReturnIcon(props) {
     <svg viewBox="0 0 24 24" width="24" height="24" {...base} {...props}>
       <path d="M3 11a9 9 0 1 1 2.6 6.3" />
       <path d="M3 5v6h6" />
+    </svg>
+  );
+}
+
+export function PhoneFieldIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="17" height="17" {...base} {...props}>
+      <path d="M6.5 3h3l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3c0 1.1-.9 2-2 2A16 16 0 0 1 4.5 5c0-1.1.9-2 2-2Z" />
+    </svg>
+  );
+}
+
+export function MailFieldIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="17" height="17" {...base} {...props}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M3.5 6.5 12 13l8.5-6.5" />
+    </svg>
+  );
+}
+
+export function HomeFieldIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="17" height="17" {...base} {...props}>
+      <path d="M4 11.5 12 4l8 7.5" />
+      <path d="M6 10v9h12v-9" />
+      <path d="M10 19v-5h4v5" />
+    </svg>
+  );
+}
+
+export function MapPinFieldIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="17" height="17" {...base} {...props}>
+      <path d="M12 21s7-6.4 7-11.5A7 7 0 0 0 5 9.5C5 14.6 12 21 12 21Z" />
+      <circle cx="12" cy="9.5" r="2.3" />
+    </svg>
+  );
+}
+
+export function GlobeFieldIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="17" height="17" {...base} {...props}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M3.5 12h17M12 3.5c2.6 2.4 4 5.3 4 8.5s-1.4 6.1-4 8.5c-2.6-2.4-4-5.3-4-8.5s1.4-6.1 4-8.5Z" />
+    </svg>
+  );
+}
+
+export function HashFieldIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="17" height="17" {...base} {...props}>
+      <path d="M10 3.5 7.5 20.5M16.5 3.5 14 20.5M4 8.5h16.5M3.5 15.5H20" />
+    </svg>
+  );
+}
+
+export function UserFieldIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="17" height="17" {...base} {...props}>
+      <circle cx="12" cy="8" r="3.4" />
+      <path d="M5.5 20c1.2-3.6 4-5.4 6.5-5.4s5.3 1.8 6.5 5.4" />
+    </svg>
+  );
+}
+
+export function LockFieldIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="17" height="17" {...base} {...props}>
+      <rect x="5" y="11" width="14" height="9" rx="2" />
+      <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
+    </svg>
+  );
+}
+
+export function EyeIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="17" height="17" {...base} {...props}>
+      <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
+export function EyeOffIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="17" height="17" {...base} {...props}>
+      <path d="M3 3l18 18" />
+      <path d="M10.6 5.2A10.6 10.6 0 0 1 12 5c6.2 0 10 7 10 7a17.6 17.6 0 0 1-3.7 4.6M6.6 6.6C4 8.3 2 12 2 12s3.8 7 10 7a9.6 9.6 0 0 0 3.4-.6" />
+      <path d="M9.5 9.6a3 3 0 0 0 4.2 4.2" />
+    </svg>
+  );
+}
+
+export function CheckBadgeIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="42" height="42" {...base} {...props}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M7.5 12.5 10.5 15.5 16.5 9" />
     </svg>
   );
 }

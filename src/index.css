@@ -1,35 +1,59 @@
 :root {
-  --bg: #faf6ee;
-  --surface: #ffffff;
-  --ink: #2a1d1a;
-  --ink-soft: #6b5c52;
-  --border: #e8ddc9;
-  --border-soft: #f0e7d6;
+  /* neutral canvas — champagne/beige/cream only, no plain white sections */
+  --bg: #f6e8d5;
+  --surface: #fff8f1;
+  --champagne: #f6e8d5;
+  --beige: #f1e2cc;
+  --cream: #fff8f1;
+  --ink: #2b2b2b;
+  --ink-soft: #6f6f6f;
+  --border: #d9b66e;
+  --border-soft: #e8d5a8;
 
-  --maroon: #6b1e2b;
-  --maroon-dark: #4c1420;
-  --maroon-tint: #f7e9ea;
-  --gold: #a97e2f;
-  --gold-light: #e7d3a1;
+  /* primary — deep maroon */
+  --maroon: #6f1020;
+  --maroon-dark: #4a0a15;
+  --maroon-tint: #f5e3e6;
+
+  /* secondary — deep emerald */
+  --emerald: #0e4f46;
+  --emerald-dark: #082f2a;
+  --emerald-tint: #e3eeec;
+
+  /* accent — luxury gold */
+  --gold: #c89b3c;
+  --gold-dark: #a67c2e;
+  --gold-light: #e4c77a;
   --gold-bg: #fbf3e1;
 
-  --sale: #b3492f;
-  --success: #3f6b4a;
+  /* festive accent — vivid rani pink, used sparingly for CTAs/badges/highlights */
+  --pink: #d6236e;
+  --pink-dark: #a8195a;
+  --pink-tint: #fbe4ee;
 
-  --radius-sm: 3px;
-  --radius: 6px;
-  --shadow-sm: 0 1px 3px rgba(42, 29, 26, 0.08);
-  --shadow: 0 8px 24px rgba(42, 29, 26, 0.1);
-  --shadow-lg: 0 16px 40px rgba(42, 29, 26, 0.16);
+  --sale: #6f1020;
+  --success: #0e4f46;
+
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-btn: 12px;
+  --shadow-sm: 0 1px 3px rgba(43, 27, 12, 0.08);
+  --shadow: 0 12px 35px rgba(43, 27, 12, 0.1);
+  --shadow-lg: 0 20px 48px rgba(43, 27, 12, 0.18);
+  --shadow-gold: 0 12px 30px rgba(200, 155, 60, 0.28);
+  --shadow-pink: 0 12px 30px rgba(214, 35, 110, 0.32);
 
   --font-display: 'Playfair Display', 'Georgia', serif;
-  --font-body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Poppins', 'Segoe UI', system-ui, sans-serif;
 
   --header-h: 74px;
   --header-h-mobile: 58px;
   --cat-strip-h: 92px;
+  --topbar-h: 40px;
 
   color-scheme: light;
+  scrollbar-color: var(--gold) var(--champagne);
+  scrollbar-width: thin;
 }
 
 * {
@@ -38,6 +62,41 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* themed scrollbar (Chrome/Edge/Safari) */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--champagne);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold-light), var(--gold));
+  border-radius: 999px;
+  border: 2px solid var(--champagne);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-dark);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--champagne);
+}
+
+html,
+body {
+  /* overflow-x: hidden (fallback) implicitly promotes overflow-y to auto per
+     spec, which turns these into scroll containers and breaks position:
+     sticky descendants (notably in Safari). overflow-x: clip avoids that
+     without allowing horizontal scroll. */
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -52,6 +111,9 @@ body {
 }
 
 #root {
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -135,14 +197,21 @@ textarea {
   justify-content: center;
   gap: 8px;
   padding: 13px 28px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-btn);
   border: 1px solid transparent;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease,
+    transform 0.3s ease;
   white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-gold);
 }
 
 .btn:active {
@@ -155,18 +224,30 @@ textarea {
 }
 
 .btn-primary:hover {
-  background: var(--maroon-dark);
+  background: var(--gold);
+  color: var(--maroon-dark);
 }
 
 .btn-outline {
   background: transparent;
-  border-color: var(--maroon);
-  color: var(--maroon);
+  border-color: var(--emerald);
+  color: var(--emerald);
+  box-shadow: none;
 }
 
 .btn-outline:hover {
-  background: var(--maroon);
-  color: #fff;
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--maroon-dark);
+}
+
+@media (max-width: 900px) {
+  .btn {
+    padding: 9px 18px;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    gap: 6px;
+  }
 }
 
 .btn-block {
@@ -190,17 +271,27 @@ textarea {
 
 .section-head {
   text-align: center;
-  margin-bottom: 36px;
+  margin-bottom: 44px;
 }
 
 .section-head h2 {
   font-size: 32px;
   margin-top: 6px;
+  color: var(--maroon);
+}
+
+.section-head h2::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 16px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
 .section-head p {
   color: var(--ink-soft);
-  margin-top: 10px;
+  margin-top: 14px;
 }
 
 @media (max-width: 900px) {

@@ -1,5 +1,5 @@
 .shop-banner {
-  background: linear-gradient(120deg, #f3e2c4, #e9c98f);
+  background: linear-gradient(120deg, var(--champagne), var(--gold-light));
   padding: 40px 0;
   text-align: center;
 }
@@ -56,7 +56,14 @@
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--surface);
+  background: var(--beige);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.shop-toolbar select:focus {
+  outline: none;
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 3px var(--emerald-tint);
 }
 
 .shop-grid {

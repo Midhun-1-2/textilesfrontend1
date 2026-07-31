@@ -4,25 +4,29 @@ import { CartContext } from './cart-context.js';
 export function CartProvider({ children }) {
   const [items, setItems] = useState([]);
 
-  function addToCart(product, qty = 1) {
+  // Color variants of the same product are kept as separate lines, so a line
+  // is identified by (id, color) rather than id alone.
+  function sameLine(item, id, color) {
+    return item.id === id && (item.color ?? null) === (color ?? null);
+  }
+
+  function addToCart(product, qty = 1, color = null) {
     setItems((prev) => {
-      const existing = prev.find((i) => i.id === product.id);
+      const existing = prev.find((i) => sameLine(i, product.id, color));
       if (existing) {
-        return prev.map((i) =>
-          i.id === product.id ? { ...i, qty: i.qty + qty } : i
-        );
+        return prev.map((i) => (sameLine(i, product.id, color) ? { ...i, qty: i.qty + qty } : i));
       }
-      return [...prev, { ...product, qty }];
+      return [...prev, { ...product, qty, color }];
     });
   }
 
-  function removeFromCart(id) {
-    setItems((prev) => prev.filter((i) => i.id !== id));
+  function removeFromCart(id, color = null) {
+    setItems((prev) => prev.filter((i) => !sameLine(i, id, color)));
   }
 
-  function updateQty(id, qty) {
+  function updateQty(id, qty, color = null) {
     if (qty < 1) return;
-    setItems((prev) => prev.map((i) => (i.id === id ? { ...i, qty } : i)));
+    setItems((prev) => prev.map((i) => (sameLine(i, id, color) ? { ...i, qty } : i)));
   }
 
   const cartCount = useMemo(() => items.reduce((sum, i) => sum + i.qty, 0), [items]);

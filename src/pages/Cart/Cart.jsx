@@ -24,22 +24,36 @@ export default function Cart() {
       <div className="cart-layout">
         <ul className="cart-items">
           {items.map((item) => (
-            <li key={item.id} className="cart-item">
+            <li key={`${item.id}-${item.color || 'default'}`} className="cart-item">
               <Link to={`/product/${item.id}`} className="cart-item-media">
-                <SareeSwatch id={item.id} label={item.name} />
+                <SareeSwatch id={item.id} label={item.name} image={item.image} />
               </Link>
               <div className="cart-item-info">
                 <Link to={`/product/${item.id}`} className="cart-item-name">
                   {item.name}
                 </Link>
                 <p className="cart-item-fabric">{item.fabric}</p>
+                {item.color && (
+                  <span className="cart-item-color">
+                    Color:
+                    <span className="cart-item-color-dot" style={{ background: item.color }} />
+                  </span>
+                )}
                 <div className="cart-item-row">
                   <div className="pd-qty-stepper cart-stepper">
-                    <button type="button" onClick={() => updateQty(item.id, item.qty - 1)} aria-label="Decrease quantity">
+                    <button
+                      type="button"
+                      onClick={() => updateQty(item.id, item.qty - 1, item.color)}
+                      aria-label="Decrease quantity"
+                    >
                       −
                     </button>
                     <span>{item.qty}</span>
-                    <button type="button" onClick={() => updateQty(item.id, item.qty + 1)} aria-label="Increase quantity">
+                    <button
+                      type="button"
+                      onClick={() => updateQty(item.id, item.qty + 1, item.color)}
+                      aria-label="Increase quantity"
+                    >
                       +
                     </button>
                   </div>
@@ -51,7 +65,7 @@ export default function Cart() {
               <button
                 type="button"
                 className="icon-btn cart-remove"
-                onClick={() => removeFromCart(item.id)}
+                onClick={() => removeFromCart(item.id, item.color)}
                 aria-label="Remove item"
               >
                 <TrashIcon />

@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import ProductCard from '../../components/ProductCard/ProductCard';
-import { categories, getProductsByCategory } from '../../data/products';
+import { useCategories } from '../../hooks/useCategories';
+import { useProductsByCategory } from '../../hooks/useProducts';
+import { useSections } from '../../hooks/useSections';
 import './Shop.css';
 
 const sortOptions = [
@@ -14,16 +16,19 @@ const sortOptions = [
 export default function Shop() {
   const { category = 'all' } = useParams();
   const [sort, setSort] = useState('popular');
+  const categories = useCategories().filter((c) => c.is_active);
+  const sections = useSections().filter((s) => s.is_active && s.slug !== 'sale');
+  const filterLinks = [...sections, ...categories];
 
-  const activeLabel =
-    categories.find((c) => c.slug === category)?.label || 'All Sarees';
+  const activeLabel = filterLinks.find((c) => c.slug === category)?.name || 'All Sarees';
 
+  const categoryProducts = useProductsByCategory(category);
   const products = useMemo(() => {
-    const list = [...getProductsByCategory(category)];
+    const list = [...categoryProducts];
     if (sort === 'price-low') list.sort((a, b) => a.price - b.price);
     if (sort === 'price-high') list.sort((a, b) => b.price - a.price);
     return list;
-  }, [category, sort]);
+  }, [categoryProducts, sort]);
 
   return (
     <div className="shop-page">
@@ -44,10 +49,10 @@ export default function Shop() {
                 All Sarees
               </Link>
             </li>
-            {categories.map((c) => (
+            {filterLinks.map((c) => (
               <li key={c.slug}>
                 <Link to={`/shop/${c.slug}`} className={category === c.slug ? 'active' : ''}>
-                  {c.label}
+                  {c.name}
                 </Link>
               </li>
             ))}
